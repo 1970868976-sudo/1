@@ -1,0 +1,22 @@
+// OpenClaw 自动审核配置模板
+{
+  "exec": {
+    "ask": "on-miss",  // 仅未命中白名单时提示审核
+    "allowlist": [
+      "systemctl status openclaw",
+      "journalctl -u openclaw -n 50",
+      "curl -v https://api.finnhub.io",
+      "cat ~/.openclaw/workspace/skills/finnhub-stock/config.json",
+      "ls -la ~/.openclaw/logs"
+    ],
+    "allowRegex": "^cat |^ls |^grep |^systemctl status |^journalctl", // 自动批准的命令模式
+    "maxAutoApprovals": 5,  // 每日最大自动批准次数
+    "recordHashes": true,   // 记录已批准命令指纹
+    "approvalTimeout": 60   // 审核超时时间（秒）
+  }
+}
+
+// 部署步骤：
+// 1. 将此文件保存为 ~/.openclaw/config.json
+// 2. 重启服务：openclaw gateway restart
+// 3. 验证配置：openclaw gateway status | grep exec

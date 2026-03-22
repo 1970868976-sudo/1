@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "defaults": {
+      "compaction": {
+        "reserveTokensFloor": 20000,
+        "maxContextTokens": 32000,
+        "minFreeTokens": 5000
+      }
+    }
+  },
+  "gateway": {
+    "logLevel": "info"
+  }
+}
+// 使用说明：
+// 1. 将此文件保存为 ~/.openclaw/config.json
+// 2. 重启服务：openclaw gateway restart
+// 3. 验证生效：openclaw gateway status

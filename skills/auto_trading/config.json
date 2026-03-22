@@ -1,0 +1,6 @@
+{
+  "symbols": ["TSLA", "NVDA", "HK.00700"],
+  "risk_ratio": 0.02,
+  "news_threshold": 0.7,
+  "update_interval": 60,
+  "memory_path": "MEMORY.md"
